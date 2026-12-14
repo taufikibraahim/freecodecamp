@@ -44,6 +44,41 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
+-- Name: comet; Type: TABLE; Schema: public; Owner: freecodecamp
+--
+
+CREATE TABLE public.comet (
+    comet_id integer NOT NULL,
+    name character varying(100) NOT NULL,
+    orbital_period_years integer NOT NULL
+);
+
+
+ALTER TABLE public.comet OWNER TO freecodecamp;
+
+--
+-- Name: comet_comet_id_seq; Type: SEQUENCE; Schema: public; Owner: freecodecamp
+--
+
+CREATE SEQUENCE public.comet_comet_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE public.comet_comet_id_seq OWNER TO freecodecamp;
+
+--
+-- Name: comet_comet_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: freecodecamp
+--
+
+ALTER SEQUENCE public.comet_comet_id_seq OWNED BY public.comet.comet_id;
+
+
+--
 -- Name: galaxy; Type: TABLE; Schema: public; Owner: freecodecamp
 --
 
@@ -200,6 +235,13 @@ ALTER SEQUENCE public.star_star_id_seq OWNED BY public.star.star_id;
 
 
 --
+-- Name: comet comet_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
+--
+
+ALTER TABLE ONLY public.comet ALTER COLUMN comet_id SET DEFAULT nextval('public.comet_comet_id_seq'::regclass);
+
+
+--
 -- Name: galaxy galaxy_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
 --
 
@@ -228,57 +270,131 @@ ALTER TABLE ONLY public.star ALTER COLUMN star_id SET DEFAULT nextval('public.st
 
 
 --
+-- Data for Name: comet; Type: TABLE DATA; Schema: public; Owner: freecodecamp
+--
+
+INSERT INTO public.comet VALUES (1, 'Halley', 76);
+INSERT INTO public.comet VALUES (2, 'Encke', 3);
+INSERT INTO public.comet VALUES (3, 'Tempel 1', 6);
+
+
+--
 -- Data for Name: galaxy; Type: TABLE DATA; Schema: public; Owner: freecodecamp
 --
 
 INSERT INTO public.galaxy VALUES (1, 'Milky Way', NULL, 13600, NULL, NULL);
 INSERT INTO public.galaxy VALUES (2, 'Andromeda', NULL, 10000, NULL, NULL);
+INSERT INTO public.galaxy VALUES (3, 'Triangulum', NULL, 12000, NULL, NULL);
+INSERT INTO public.galaxy VALUES (4, 'Whirlpool', NULL, 400, NULL, NULL);
+INSERT INTO public.galaxy VALUES (5, 'Sombrero', NULL, 13250, NULL, NULL);
+INSERT INTO public.galaxy VALUES (6, 'Pinwheel', NULL, 13100, NULL, NULL);
 
 
 --
 -- Data for Name: moon; Type: TABLE DATA; Schema: public; Owner: freecodecamp
 --
 
+INSERT INTO public.moon VALUES (1, 'Moon', 3, 3475, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (2, 'Phobos', 4, 22, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (3, 'Deimos', 4, 12, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (4, 'Io', 5, 3643, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (5, 'Europa', 5, 3122, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (6, 'Ganymede', 5, 5268, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (7, 'Callisto', 5, 4821, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (8, 'Amalthea', 5, 167, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (9, 'Titan', 6, 5150, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (10, 'Rhea', 6, 1527, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (11, 'Iapetus', 6, 1469, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (12, 'Dione', 6, 1123, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (13, 'Tethys', 6, 1062, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (14, 'Enceladus', 6, 504, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (15, 'Mimas', 6, 396, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (16, 'Miranda', 7, 472, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (17, 'Ariel', 7, 1158, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (18, 'Umbriel', 7, 1169, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (19, 'Titania', 7, 1577, NULL, NULL, NULL, NULL);
+INSERT INTO public.moon VALUES (20, 'Triton', 8, 2707, NULL, NULL, NULL, NULL);
 
 
 --
 -- Data for Name: planet; Type: TABLE DATA; Schema: public; Owner: freecodecamp
 --
 
+INSERT INTO public.planet VALUES (1, 'Mercury', 1, NULL, 0, NULL, NULL, NULL);
+INSERT INTO public.planet VALUES (2, 'Venus', 1, NULL, 0, NULL, NULL, NULL);
+INSERT INTO public.planet VALUES (3, 'Earth', 1, NULL, 1, NULL, NULL, NULL);
+INSERT INTO public.planet VALUES (4, 'Mars', 1, NULL, 2, NULL, NULL, NULL);
+INSERT INTO public.planet VALUES (5, 'Jupiter', 1, NULL, 95, NULL, NULL, NULL);
+INSERT INTO public.planet VALUES (6, 'Saturn', 1, NULL, 146, NULL, NULL, NULL);
+INSERT INTO public.planet VALUES (7, 'Uranus', 1, NULL, 28, NULL, NULL, NULL);
+INSERT INTO public.planet VALUES (8, 'Neptune', 1, NULL, 16, NULL, NULL, NULL);
+INSERT INTO public.planet VALUES (9, 'Sirius X', 2, NULL, 0, NULL, NULL, NULL);
+INSERT INTO public.planet VALUES (10, 'Vega X', 3, NULL, 0, NULL, NULL, NULL);
+INSERT INTO public.planet VALUES (11, 'Rigel X', 5, NULL, 0, NULL, NULL, NULL);
+INSERT INTO public.planet VALUES (12, 'Alpheratz X', 6, NULL, 0, NULL, NULL, NULL);
 
 
 --
 -- Data for Name: star; Type: TABLE DATA; Schema: public; Owner: freecodecamp
 --
 
+INSERT INTO public.star VALUES (1, 'Sun', 1, NULL, NULL, NULL);
+INSERT INTO public.star VALUES (2, 'Sirius', 1, NULL, NULL, NULL);
+INSERT INTO public.star VALUES (3, 'Vega', 1, NULL, NULL, NULL);
+INSERT INTO public.star VALUES (4, 'Betelgeuse', 1, NULL, NULL, NULL);
+INSERT INTO public.star VALUES (5, 'Rigel', 1, NULL, NULL, NULL);
+INSERT INTO public.star VALUES (6, 'Alpheratz', 2, NULL, NULL, NULL);
+
+
+--
+-- Name: comet_comet_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
+--
+
+SELECT pg_catalog.setval('public.comet_comet_id_seq', 3, true);
 
 
 --
 -- Name: galaxy_galaxy_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
 --
 
-SELECT pg_catalog.setval('public.galaxy_galaxy_id_seq', 2, true);
+SELECT pg_catalog.setval('public.galaxy_galaxy_id_seq', 6, true);
 
 
 --
 -- Name: moon_moon_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
 --
 
-SELECT pg_catalog.setval('public.moon_moon_id_seq', 1, false);
+SELECT pg_catalog.setval('public.moon_moon_id_seq', 20, true);
 
 
 --
 -- Name: planet_planet_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
 --
 
-SELECT pg_catalog.setval('public.planet_planet_id_seq', 1, false);
+SELECT pg_catalog.setval('public.planet_planet_id_seq', 12, true);
 
 
 --
 -- Name: star_star_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
 --
 
-SELECT pg_catalog.setval('public.star_star_id_seq', 1, false);
+SELECT pg_catalog.setval('public.star_star_id_seq', 6, true);
+
+
+--
+-- Name: comet comet_name_key; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+--
+
+ALTER TABLE ONLY public.comet
+    ADD CONSTRAINT comet_name_key UNIQUE (name);
+
+
+--
+-- Name: comet comet_pkey; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+--
+
+ALTER TABLE ONLY public.comet
+    ADD CONSTRAINT comet_pkey PRIMARY KEY (comet_id);
 
 
 --
